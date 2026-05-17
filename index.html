@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Babe!</title>
+    <style>
+        :root {
+            --accent: #ff4d6d;
+            --bg: #fff0f3;
+            --soft-pink: #ffeaef;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .section {
+            display: none;
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s ease;
+        }
+
+        .active { display: block; }
+
+        .profile-pic {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 20px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .letter {
+            text-align: left;
+            background: var(--soft-pink);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px dashed var(--accent);
+            line-height: 1.8;
+            color: #444;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .letter::before {
+            content: '💌';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 1.5rem;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            background: var(--accent);
+            color: white;
+            font-size: 1rem;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        #noBtn { position: absolute; background: #cbd5e1; color: #475569; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-hearts {
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="step1" class="section active">
+        <img src="IMG_3399.jpg" class="profile-pic" alt="Us">
+        <h1>Happy Birthday, Babe! 🎂✨</h1>
+        <p>Press proceed for a little surprise... 💖</p>
+        <button class="btn" onclick="startExperience()">Proceed 🌸</button>
+    </div>
+
+    <div id="step2" class="section">
+        <span class="floating-hearts">✨💖🌷🎀✨</span>
+        <div class="letter">
+         <p> Happy birthday to my favorite person, my babe, my mahallll 🤍 I’m really thankful everyday that I have you kahit na lagi mo me binibwisit, kahit na super duper kulit mo, and madaming times na nonchalant ka 😒🤍 You still make my days better just by being here, and kahit simpleng moments lang natin, they mean so much to me. Kahit calls lang, usapan, kulitan, or simpleng lambing mo, sobrang napapasaya mo na ako. Thank you for being patient with me, for always making me laugh, for comforting me when things get hard, and for loving me the way you do. Thank you for staying kahit minsan ang hirap kong intindihin, and for making me feel loved in your own ways. Super naaappreciate ko lahat ng little things na ginagawa mo for me kahit minsan hindi ko nasasabi. I hope you never forget how special and important you are, not just to me but to everyone who loves you. Babe, I wish you happiness, peace, success, and more blessings this year. Sana matupad lahat ng goals and dreams mo because I’ll always be cheering for you no matter what. Of course pati yung dreams natin together. Kahit na madami tayong flaws and misunderstandings minsan, I still really want us to end up together. I hope habang tumatagal, mas matutunan pa natin intindihin ang isa’t isa, mahalin ang isa’t isa better, and grow together. I love you endlessly po, mahal ko. Please stay healthy and happy always. Enjoy your birthday today, okay? You deserve all the love, care, and happiness in the world 🥺💖 </p>
+        </div>
+        <button class="btn" onclick="nextStep(3)">Click me! 🧸</button>
+    </div>
+
+    <div id="step3" class="section">
+        <h2>Celeb  tomorrow? 🥺👉👈</h2>
+        <p>Payag ka? Payag ka na, di ka na lugi NYAHAHA</p>
+        <div style="height: 120px; position: relative; margin-top: 30px;">
+            <button class="btn" onclick="sayYes()">YES! ❤️✨</button>
+            <button class="btn" id="noBtn" onmouseover="teleport()" onclick="teleport()">No 🙊</button>
+        </div>
+        <div id="finalMsg" style="display:none; color: var(--accent); font-weight: bold; font-size: 1.3rem; margin-top: 20px;">
+            See you tomorrow, babe! I love youu! 💋✨
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+
+        function startExperience() {
+            // Set starting point to 18 seconds
+            music.currentTime = 18;
+            
+            // Start silent for the fade-in effect
+            music.volume = 0;
+            
+            music.play().then(() => {
+                // Smooth Fade-in Logic: increments volume over 2 seconds
+                let fadeInInterval = setInterval(() => {
+                    if (music.volume < 0.95) {
+                        music.volume += 0.05;
+                    } else {
+                        music.volume = 1;
+                        clearInterval(fadeInInterval);
+                    }
+                }, 100);
+            }).catch((error) => {
+                console.log("Check if music.mp3 is in the folder:", error);
+            });
+
+            nextStep(2);
+        }
+
+        function nextStep(num) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + num).classList.add('active');
+            
+            // Re-check music status to ensure playback continues
+            if (music.paused && music.currentTime > 0) {
+                music.play();
+            }
+        }
+
+        function teleport() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 60);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.position = 'fixed';
+        }
+
+        function sayYes() {
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('finalMsg').style.display = 'block';
+            alert("Date Confirmed!(Exam pala HAHAHA) See you tomorrow, babe! ❤️✨");
+        }
+    </script>
+</body>
+</html>
